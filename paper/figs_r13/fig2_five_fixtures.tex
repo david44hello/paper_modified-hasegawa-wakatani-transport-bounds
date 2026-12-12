@@ -1,0 +1,206 @@
+\documentclass[border={4pt 4pt 37pt 4pt}]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns,calc}
+
+\definecolor{provedDark}{RGB}{18,104,50}
+\definecolor{ruledRed}{RGB}{185,38,38}
+\definecolor{ruledFill}{RGB}{247,204,204}
+\definecolor{openGrey}{RGB}{216,220,226}
+\definecolor{dnsTeal}{RGB}{0,108,130}
+
+\begin{document}
+\begin{tikzpicture}
+
+\begin{axis}[
+  name=leftax,
+  ymode=log,
+  width=7.3cm, height=6.8cm,
+  xmin=0.45, xmax=5.55,
+  ymin=0.92, ymax=85,
+  xtick={1,2,3,4,5},
+  xticklabels={
+    {\textbf{B1}\\$\alpha{=}100$},
+    {\textbf{B2}\\$\alpha{=}10$},
+    {\textbf{B3}\\$\alpha{=}10$},
+    {\textbf{B4}\\$\alpha{=}1$},
+    {\textbf{B5}\\$\alpha{=}0.1$}
+  },
+  xticklabel style={align=center, font=\scriptsize},
+  ylabel={Total Nusselt number $\mathrm{Nu}$},
+  title={\textbf{(a) Total transport $\mathrm{Nu}$ ($1.28\times$--$2.60\times$)}},
+  title style={font=\footnotesize, yshift=2pt},
+  label style={font=\footnotesize},
+  tick label style={font=\scriptsize},
+  ymajorgrids=true,
+  grid style={black!12},
+  set layers, axis on top=false,
+]
+  \path[preaction={fill=ruledFill},pattern=north east lines,pattern color=ruledRed!65]
+    (axis cs:0.78,0.92) rectangle (axis cs:1.22,1)
+    (axis cs:1.78,0.92) rectangle (axis cs:2.22,1)
+    (axis cs:2.78,0.92) rectangle (axis cs:3.22,1)
+    (axis cs:3.78,0.92) rectangle (axis cs:4.22,1)
+    (axis cs:4.78,0.92) rectangle (axis cs:5.22,1);
+  \fill[openGrey, draw=black!45, line width=0.4pt] (axis cs:1.78,1.06207) rectangle (axis cs:2.22,1.354599);
+  \fill[ruledFill] (axis cs:1.78,1.354599) rectangle (axis cs:2.22,85);
+  \fill[pattern=north east lines, pattern color=ruledRed!38] (axis cs:1.78,1.354599) rectangle (axis cs:2.22,85);
+  \draw[ruledRed!75, line width=0.45pt] (axis cs:1.78,1.354599) -- (axis cs:1.78,85) (axis cs:2.22,1.354599) -- (axis cs:2.22,85);
+  \draw[provedDark, line width=1.8pt] (axis cs:1.75,1.354599) -- (axis cs:2.25,1.354599);
+
+  \fill[openGrey, draw=black!45, line width=0.4pt] (axis cs:0.78,1.04854) rectangle (axis cs:1.22,1.441141);
+  \fill[ruledFill] (axis cs:0.78,1.441141) rectangle (axis cs:1.22,85);
+  \fill[pattern=north east lines, pattern color=ruledRed!38] (axis cs:0.78,1.441141) rectangle (axis cs:1.22,85);
+  \draw[ruledRed!75, line width=0.45pt] (axis cs:0.78,1.441141) -- (axis cs:0.78,85) (axis cs:1.22,1.441141) -- (axis cs:1.22,85);
+  \draw[provedDark, line width=1.8pt] (axis cs:0.75,1.441141) -- (axis cs:1.25,1.441141);
+
+  \fill[openGrey, draw=black!45, line width=0.4pt] (axis cs:3.78,3.21075) rectangle (axis cs:4.22,5.37824);
+  \fill[ruledFill] (axis cs:3.78,5.37824) rectangle (axis cs:4.22,85);
+  \fill[pattern=north east lines, pattern color=ruledRed!38] (axis cs:3.78,5.37824) rectangle (axis cs:4.22,85);
+  \draw[ruledRed!75, line width=0.45pt] (axis cs:3.78,5.37824) -- (axis cs:3.78,85) (axis cs:4.22,5.37824) -- (axis cs:4.22,85);
+  \draw[provedDark, line width=1.8pt] (axis cs:3.75,5.37824) -- (axis cs:4.25,5.37824);
+
+  \fill[openGrey, draw=black!45, line width=0.4pt] (axis cs:4.78,5.08324) rectangle (axis cs:5.22,8.253536);
+  \fill[ruledFill] (axis cs:4.78,8.253536) rectangle (axis cs:5.22,85);
+  \fill[pattern=north east lines, pattern color=ruledRed!38] (axis cs:4.78,8.253536) rectangle (axis cs:5.22,85);
+  \draw[ruledRed!75, line width=0.45pt] (axis cs:4.78,8.253536) -- (axis cs:4.78,85) (axis cs:5.22,8.253536) -- (axis cs:5.22,85);
+  \draw[provedDark, line width=1.8pt] (axis cs:4.75,8.253536) -- (axis cs:5.25,8.253536);
+
+  \fill[openGrey, draw=black!45, line width=0.4pt] (axis cs:2.78,6.48475) rectangle (axis cs:3.22,16.847573);
+  \fill[ruledFill] (axis cs:2.78,16.847573) rectangle (axis cs:3.22,85);
+  \fill[pattern=north east lines, pattern color=ruledRed!38] (axis cs:2.78,16.847573) rectangle (axis cs:3.22,85);
+  \draw[ruledRed!75, line width=0.45pt] (axis cs:2.78,16.847573) -- (axis cs:2.78,85) (axis cs:3.22,16.847573) -- (axis cs:3.22,85);
+  \draw[provedDark, line width=1.8pt] (axis cs:2.75,16.847573) -- (axis cs:3.25,16.847573);
+
+  \node[fill=white, fill opacity=1, text opacity=1, inner sep=1.2pt, font=\tiny\bfseries,
+        text=black!90] at (axis cs:2, 1.82) {$1.28\times$};
+  \node[fill=white, fill opacity=1, text opacity=1, inner sep=1.2pt, font=\tiny\bfseries,
+        text=black!90] at (axis cs:1, 1.92) {$1.37\times$};
+  \node[fill=white, fill opacity=1, text opacity=1, inner sep=1.2pt, font=\tiny\bfseries,
+        text=black!90] at (axis cs:4, 4.18) {$1.68\times$};
+  \node[fill=white, fill opacity=1, text opacity=1, inner sep=1.2pt, font=\tiny\bfseries,
+        text=black!90] at (axis cs:5, 6.48) {$1.62\times$};
+  \node[fill=white, fill opacity=1, text opacity=1, inner sep=1.2pt, font=\tiny\bfseries,
+        text=black!90] at (axis cs:3, 10.4) {$2.60\times$};
+
+  \addplot[only marks, mark=triangle*, mark size=3.1pt,
+           mark options={fill=white, draw=black!85, line width=1.05pt}]
+    coordinates {(2,5.82519) (1,5.83297) (4,19.5498) (5,17.015941) (3,48.1210)};
+
+  \addplot[only marks, mark=diamond*, mark size=3.4pt,
+           mark options={fill=provedDark, draw=white, line width=0.5pt}]
+    coordinates {(2,1.354599) (1,1.441141) (4,5.37824) (5,8.253536) (3,16.847573)};
+
+  \addplot[only marks, mark=*, mark size=2.1pt,
+           mark options={fill=white, draw=black, line width=1.0pt}]
+    coordinates {(1.887,1.06207) (0.887,1.04854) (3.887,3.21075) (4.887,5.08324) (2.887,6.48475)};
+  \addplot[only marks, mark=square*, mark size=1.65pt,
+           mark options={fill=white, draw=dnsTeal, line width=0.85pt}]
+    coordinates {(2.113,1.06174) (1.113,1.04823) (4.113,3.21059) (5.113,5.07141) (3.113,6.51861)};
+
+  \node[fill=white,rounded corners=2pt,inner sep=2pt,draw=ruledRed!70,
+        font=\scriptsize,text=ruledRed,align=center] at (axis cs:1.5,36)
+        {\textbf{Ruled out}\\above each cap\\or $\mathrm{Nu}<1$};
+\end{axis}
+
+\begin{axis}[
+  name=rightax,
+  at={(leftax.east)}, anchor=west, xshift=1.85cm,
+  ymode=log,
+  width=7.3cm, height=6.8cm,
+  xmin=0.45, xmax=5.55,
+  ymin=0.032, ymax=85,
+  xtick={1,2,3,4,5},
+  xticklabels={
+    {\textbf{B1}\\$\alpha{=}100$},
+    {\textbf{B2}\\$\alpha{=}10$},
+    {\textbf{B3}\\$\alpha{=}10$},
+    {\textbf{B4}\\$\alpha{=}1$},
+    {\textbf{B5}\\$\alpha{=}0.1$}
+  },
+  xticklabel style={align=center, font=\scriptsize},
+  ylabel={Convective excess $\mathrm{Nu} - 1$},
+  title={\textbf{(b) Convective excess $\mathrm{Nu} - 1$ ($1.78\times$--$9.15\times$)}},
+  title style={font=\footnotesize, yshift=2pt},
+  label style={font=\footnotesize},
+  tick label style={font=\scriptsize},
+  ymajorgrids=true,
+  grid style={black!12},
+  set layers, axis on top=false,
+]
+  \fill[openGrey, draw=black!45, line width=0.4pt] (axis cs:1.78,0.06207) rectangle (axis cs:2.22,0.354599);
+  \fill[ruledFill] (axis cs:1.78,0.354599) rectangle (axis cs:2.22,85);
+  \fill[pattern=north east lines, pattern color=ruledRed!38] (axis cs:1.78,0.354599) rectangle (axis cs:2.22,85);
+  \draw[ruledRed!75, line width=0.45pt] (axis cs:1.78,0.354599) -- (axis cs:1.78,85) (axis cs:2.22,0.354599) -- (axis cs:2.22,85);
+  \draw[provedDark, line width=1.8pt] (axis cs:1.75,0.354599) -- (axis cs:2.25,0.354599);
+
+  \fill[openGrey, draw=black!45, line width=0.4pt] (axis cs:0.78,0.04854) rectangle (axis cs:1.22,0.441141);
+  \fill[ruledFill] (axis cs:0.78,0.441141) rectangle (axis cs:1.22,85);
+  \fill[pattern=north east lines, pattern color=ruledRed!38] (axis cs:0.78,0.441141) rectangle (axis cs:1.22,85);
+  \draw[ruledRed!75, line width=0.45pt] (axis cs:0.78,0.441141) -- (axis cs:0.78,85) (axis cs:1.22,0.441141) -- (axis cs:1.22,85);
+  \draw[provedDark, line width=1.8pt] (axis cs:0.75,0.441141) -- (axis cs:1.25,0.441141);
+
+  \fill[openGrey, draw=black!45, line width=0.4pt] (axis cs:3.78,2.21075) rectangle (axis cs:4.22,4.37824);
+  \fill[ruledFill] (axis cs:3.78,4.37824) rectangle (axis cs:4.22,85);
+  \fill[pattern=north east lines, pattern color=ruledRed!38] (axis cs:3.78,4.37824) rectangle (axis cs:4.22,85);
+  \draw[ruledRed!75, line width=0.45pt] (axis cs:3.78,4.37824) -- (axis cs:3.78,85) (axis cs:4.22,4.37824) -- (axis cs:4.22,85);
+  \draw[provedDark, line width=1.8pt] (axis cs:3.75,4.37824) -- (axis cs:4.25,4.37824);
+
+  \fill[openGrey, draw=black!45, line width=0.4pt] (axis cs:4.78,4.08324) rectangle (axis cs:5.22,7.253536);
+  \fill[ruledFill] (axis cs:4.78,7.253536) rectangle (axis cs:5.22,85);
+  \fill[pattern=north east lines, pattern color=ruledRed!38] (axis cs:4.78,7.253536) rectangle (axis cs:5.22,85);
+  \draw[ruledRed!75, line width=0.45pt] (axis cs:4.78,7.253536) -- (axis cs:4.78,85) (axis cs:5.22,7.253536) -- (axis cs:5.22,85);
+  \draw[provedDark, line width=1.8pt] (axis cs:4.75,7.253536) -- (axis cs:5.25,7.253536);
+
+  \fill[openGrey, draw=black!45, line width=0.4pt] (axis cs:2.78,5.48475) rectangle (axis cs:3.22,15.847573);
+  \fill[ruledFill] (axis cs:2.78,15.847573) rectangle (axis cs:3.22,85);
+  \fill[pattern=north east lines, pattern color=ruledRed!38] (axis cs:2.78,15.847573) rectangle (axis cs:3.22,85);
+  \draw[ruledRed!75, line width=0.45pt] (axis cs:2.78,15.847573) -- (axis cs:2.78,85) (axis cs:3.22,15.847573) -- (axis cs:3.22,85);
+  \draw[provedDark, line width=1.8pt] (axis cs:2.75,15.847573) -- (axis cs:3.25,15.847573);
+
+  \node[fill=white, fill opacity=1, text opacity=1, rounded corners=1.2pt, inner sep=1.4pt, font=\tiny\bfseries,
+        text=black!90] at (axis cs:2, 0.148) {$5.71\times$};
+  \node[fill=white, fill opacity=1, text opacity=1, rounded corners=1.2pt, inner sep=1.4pt, font=\tiny\bfseries,
+        text=black!90] at (axis cs:1, 0.146) {$9.09\times$};
+  \node[fill=white, fill opacity=1, text opacity=1, rounded corners=1.2pt, inner sep=1.4pt, font=\tiny\bfseries,
+        text=black!90] at (axis cs:4, 3.12) {$1.98\times$};
+  \node[fill=white, fill opacity=1, text opacity=1, rounded corners=1.2pt, inner sep=1.4pt, font=\tiny\bfseries,
+        text=black!90] at (axis cs:5, 5.45) {$1.78\times$};
+  \node[fill=white, fill opacity=1, text opacity=1, rounded corners=1.2pt, inner sep=1.4pt, font=\tiny\bfseries,
+        text=black!90] at (axis cs:3, 9.35) {$2.89\times$};
+
+  \node[fill=white, rounded corners=2pt, inner sep=3pt, draw=black!40,
+    font=\scriptsize, align=center] at (axis cs:3.98,0.25)
+    {FD excess ratios, B1--B5\\$9.15,\, 5.74,\, 2.87,$\\$1.98,\,1.78$};
+  \addplot[only marks, mark=triangle*, mark size=3.1pt,
+           mark options={fill=white, draw=black!85, line width=1.05pt}]
+    coordinates {(2,4.82519) (1,4.83297) (4,18.5498) (5,16.015941) (3,47.1210)};
+
+  \addplot[only marks, mark=diamond*, mark size=3.4pt,
+           mark options={fill=provedDark, draw=white, line width=0.5pt}]
+    coordinates {(2,0.354599) (1,0.441141) (4,4.37824) (5,7.253536) (3,15.847573)};
+
+  \addplot[only marks, mark=*, mark size=2.1pt,
+           mark options={fill=white, draw=black, line width=1.0pt}]
+    coordinates {(1.887,0.06207) (0.887,0.04854) (3.887,2.21075) (4.887,4.08324) (2.887,5.48475)};
+  \addplot[only marks, mark=square*, mark size=1.65pt,
+           mark options={fill=white, draw=dnsTeal, line width=0.85pt}]
+    coordinates {(2.113,0.06174) (1.113,0.04823) (4.113,2.21059) (5.113,4.07141) (3.113,5.51861)};
+
+\end{axis}
+
+\node[below=1.03cm, font=\scriptsize, anchor=north] at ($(leftax.south)!0.5!(rightax.south)$) {%
+  \begin{tabular}{@{}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{}}
+    \tikz[baseline=-0.4ex]{\fill[ruledFill] (0,0) rectangle (0.28,0.18);\fill[pattern=north east lines, pattern color=ruledRed!45] (0,0) rectangle (0.28,0.18);\draw[ruledRed!80] (0,0) rectangle (0.28,0.18);} Ruled out &
+    \tikz[baseline=-0.5ex]{\draw[fill=white, draw=black!85, line width=0.95pt] (0,0) -- (0.18,0) -- (0.09,0.17) -- cycle;} Analytic &
+    \tikz[baseline=-0.5ex]{\fill[provedDark] (0.09,0) -- (0.17,0.09) -- (0.09,0.18) -- (0.01,0.09) -- cycle;} Certified upper bound &
+    \tikz[baseline=-0.4ex]\draw[fill=openGrey, draw=black!50] (0,0) rectangle (0.28,0.18); Residual gap &
+    \tikz[baseline=-0.4ex]{\draw[fill=white, draw=black, line width=0.9pt] (0,0.08) circle (0.08);} Spec. / \tikz[baseline=-0.4ex]{\draw[fill=white, draw=dnsTeal, line width=0.85pt] (0,0.01) rectangle (0.14,0.15);} FD \quad Labels $=$ cap/spectral
+  \end{tabular}
+};
+\end{tikzpicture}
+\end{document}

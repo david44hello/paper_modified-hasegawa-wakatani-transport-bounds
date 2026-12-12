@@ -1,0 +1,162 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns,calc}
+
+\definecolor{dnsBlue}{RGB}{47,93,174}
+\definecolor{dnsTeal}{RGB}{0,116,141}
+
+
+\begin{document}
+\begin{tikzpicture}
+
+\begin{axis}[
+  name=panelA,
+  legend image post style={xscale=0.7},
+  width=7.1cm, height=7.4cm,
+  xmin=0, xmax=1,
+  ymin=-0.050, ymax=0.052,
+  scaled y ticks=false,
+  xlabel={Radial coordinate $x$ (walls at $x=0,1$)},
+  ylabel={Time-mean zonal density distortion $\bar{n}(x)$},
+  title={\textbf{(a) Zonal density in B2}},
+  title style={font=\footnotesize, yshift=2pt},
+  label style={font=\footnotesize},
+  tick label style={font=\scriptsize},
+  xtick={0,0.25,0.5,0.75,1},
+  ytick={-0.04,-0.03,-0.02,-0.01,0,0.01,0.02,0.03,0.04},
+  yticklabels={$-0.04$,$-0.03$,$-0.02$,$-0.01$,$0$,$0.01$,$0.02$,$0.03$,$0.04$},
+  ymajorgrids=true,
+  grid style={black!10},
+  legend style={font=\tiny, at={(0.03,0.97)}, anchor=north west, fill=white, fill opacity=1, draw=black!38, inner sep=2pt},
+  legend cell align=left,
+]
+  \addplot[black!35, dotted, line width=0.7pt, forget plot] coordinates {(0,0) (1,0)};
+
+  \addplot[black, densely dashed, line width=1.4pt, domain=0:1, samples=121]
+    {-0.0314445 * sin(deg(2*pi*x))};
+  \addlegendentry{From measured flux ($-0.03144\sin 2\pi x$)}
+
+  \addplot[dnsBlue, solid, line width=1.9pt, domain=0:1, samples=121]
+    {-0.0302438 * sin(deg(2*pi*x))};
+  \addlegendentry{DNS projection ($-0.03024\sin 2\pi x$)}
+
+  \node[fill=white, fill opacity=1, text opacity=1, rounded corners=1.8pt, inner sep=2.5pt,
+        draw=dnsBlue!65, line width=0.45pt, font=\tiny, align=left, anchor=south east]
+        at (axis cs:0.97, -0.047)
+        {\textbf{\color{dnsBlue}$96.18\%$ amplitude match}\\$\Delta G_{\mathrm{flat}} = 0.0950$, $G{-}G_c = 0.3238$\\FD $[8192,16384]$, seed 50701};
+
+  \draw[->, >=stealth, dnsBlue!85, line width=0.65pt] (axis cs:0.43, 0.014) -- (axis cs:0.497, 0.001);
+  \node[fill=white, fill opacity=0.92, text opacity=1, inner sep=1.2pt, font=\tiny, text=dnsBlue, anchor=south]
+        at (axis cs:0.285, 0.0145) {Flatter bulk gradient};
+\end{axis}
+
+\begin{axis}[
+  name=panelB1,
+  at={(panelA.north east)}, anchor=north west, xshift=1.85cm,
+  ybar, clip=false, tick align=inside,
+  area legend,
+  bar width=5.2pt,
+  width=8.62cm, height=3.78cm,
+  xmin=-0.80, xmax=6.80,
+  ymin=0, ymax=106,
+  xtick={0,1,2,3,4,6},
+  xticklabels=\empty,xtick pos=bottom,major tick length=1.55pt,
+  ylabel={Endpoint KE (\%)},
+  title={\textbf{(b) Energy and flux by poloidal mode}},
+  title style={font=\footnotesize, yshift=2pt},
+  label style={font=\scriptsize},
+  tick label style={font=\scriptsize},
+  ytick={0,25,50,75,100},
+  ymajorgrids=true,
+  grid style={black!10},
+  legend style={font=\scriptsize, at={(0.98,0.96)}, anchor=north east, fill=white, fill opacity=1, draw=black!38, inner sep=1.8pt},
+  legend cell align=left,
+]
+  \addplot[fill=dnsBlue, draw=dnsBlue] coordinates {
+    (0,0.0260) (1,33.59) (2,66.19) (3,0.191) (4,0.00102) (6,0.0000154)
+  };
+  \addlegendentry{B2 ($T{=}16\,384$)}
+
+  \addplot[fill=dnsTeal!55, draw=dnsTeal, postaction={pattern=north east lines, pattern color=dnsTeal}] coordinates {
+    (0,0.0387) (1,37.12) (2,62.71) (3,0.127) (4,0.000504) (6,0.00000860)
+  };
+  \addlegendentry{B1 ($T{=}12\,288$)}
+
+  \addplot[fill=white, draw=black!80, line width=0.7pt] coordinates {
+    (0,0.0194) (1,0.0) (2,98.53) (3,0.0) (4,0.133) (6,1.23)
+  };
+  \addlegendentry{B5 ($T{=}12\,288$)}
+
+  \fill[black!7] ([yshift=-2pt]axis cs:0.5,0) rectangle ([yshift=-39pt]axis cs:1.5,0);
+  \fill[black!7] ([yshift=-2pt]axis cs:2.5,0) rectangle ([yshift=-39pt]axis cs:3.5,0);
+  \tikzset{value/.style={font=\fontsize{6.5}{7.5}\selectfont,inner sep=0pt,anchor=base}}
+  \node[value,anchor=base east,yshift=-9.5pt] at (axis cs:-0.73,0) {$m{=}|k|$};
+  \node[value,anchor=base east,yshift=-18.5pt] at (axis cs:-0.73,0) {\textbf{B2}};
+  \node[value,anchor=base east,yshift=-27.5pt] at (axis cs:-0.73,0) {\textbf{B1}};
+  \node[value,anchor=base east,yshift=-36.5pt] at (axis cs:-0.73,0) {\textbf{B5}};
+  \foreach \shell/\primary/\high/\narrow in
+    {0/0.0260/0.0387/0.0194,1/33.59/37.12/{{<}10^{-29}},2/66.19/62.71/98.53,
+     3/0.191/0.127/{{<}10^{-29}},4/0.00102/0.000504/0.133,6/0.0000154/0.00000860/1.23}{
+     \edef\rowtext{
+      \noexpand\node[value,yshift=-9.5pt] at (axis cs:\shell,0) {\noexpand\textbf{\shell}};
+       \noexpand\node[value,yshift=-18.5pt] at (axis cs:\shell,0) {$\primary$};
+       \noexpand\node[value,yshift=-27.5pt] at (axis cs:\shell,0) {$\high$};
+       \noexpand\node[value,yshift=-36.5pt] at (axis cs:\shell,0) {$\narrow$};
+     }\rowtext
+  }
+\end{axis}
+
+\begin{axis}[
+  name=panelB2,
+  at={(panelB1.south)}, anchor=north, yshift=-48pt,
+  ybar, clip=false, tick align=inside,
+  area legend,
+  bar width=9.0pt,
+  width=8.62cm, height=3.47cm,
+  xmin=-0.6, xmax=3.6,
+  ymin=0, ymax=0.063,
+  scaled y ticks=false,
+  xtick={0,1,2,3},
+  xticklabels=\empty,xtick pos=bottom,major tick length=1.55pt,
+  ylabel={Endpoint flux $F_m$},
+  label style={font=\scriptsize},
+  tick label style={font=\scriptsize},
+  ytick={0,0.02,0.04,0.06},
+  yticklabels={$0$,$0.02$,$0.04$,$0.06$},
+  ymajorgrids=true,
+  grid style={black!10},
+  legend cell align=left,
+]
+  \addplot[fill=dnsBlue, draw=dnsBlue] coordinates {
+    (0,0.0) (1,0.008435) (2,0.053394) (3,0.000254)
+  };
+
+  \addplot[fill=dnsTeal!55, draw=dnsTeal, postaction={pattern=north east lines, pattern color=dnsTeal}] coordinates {
+    (0,0.0) (1,0.007530) (2,0.040854) (3,0.000137)
+  };
+
+  \fill[black!7] ([yshift=-2pt]axis cs:0.5,0) rectangle ([yshift=-32pt]axis cs:1.5,0);
+  \fill[black!7] ([yshift=-2pt]axis cs:2.5,0) rectangle ([yshift=-32pt]axis cs:3.5,0);
+  \node[font=\scriptsize,align=center,inner sep=2pt,fill=white] at (axis cs:0.47,0.040)
+    {Signed contributions to\\instantaneous $\Gamma/(DG)$};
+  \tikzset{value/.style={font=\scriptsize,inner sep=0pt,anchor=base}}
+  \node[value,anchor=base east,yshift=-9.5pt] at (axis cs:-0.57,0) {$m{=}|k|$};
+  \node[value,anchor=base east,yshift=-19.5pt] at (axis cs:-0.57,0) {\textbf{B2}};
+  \node[value,anchor=base east,yshift=-29.5pt] at (axis cs:-0.57,0) {\textbf{B1}};
+  \foreach \shell/\primary/\high in
+    {0/0/0,1/+0.008435/+0.007530,2/+0.053394/+0.040854,3/+0.000254/+0.000137}{
+    \edef\rowtext{
+      \noexpand\node[value,yshift=-9.5pt] at (axis cs:\shell,0) {\noexpand\textbf{\shell}};
+      \noexpand\node[value,yshift=-19.5pt] at (axis cs:\shell,0) {$\primary$};
+      \noexpand\node[value,yshift=-29.5pt] at (axis cs:\shell,0) {$\high$};
+    }\rowtext
+  }
+\end{axis}
+
+\end{tikzpicture}
+\end{document}
