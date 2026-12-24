@@ -1,0 +1,372 @@
+version: v0.4
+project:
+  name: >-
+    Sublinear bounds on radial transport enhancement in a modified Hasegawa-Wakatani channel
+  description: >-
+    The modified Hasegawa-Wakatani equations describe drift waves at the edge of a confined plasma.
+    The channel has width one, a poloidal period, fixed densities at its two walls with the drop G >
+    0, viscosity mu > 0, particle diffusivity D > 0 and resistive coupling alpha >= 0. The
+    normalized transport is one plus the time-averaged convective flux divided by D G. The 52
+    compared theorems state Theorems 1 to 8 and Corollary 1 of the source paper, its five benchmark
+    bounds and the two growth rates of its abstract. They also state that pure conduction is a
+    solution with normalized transport one and that, for mu = D and alpha > 0, some linear mode with
+    nonzero poloidal wavenumber grows if and only if G exceeds a positive threshold. The bounds hold
+    for every solution that is smooth on all times t >= 0, and the walls are stress-free unless
+    no-slip walls are named. Theorem 1: two sufficient conditions, the first for mu = D and alpha >
+    0, under which the energy of a disturbance of any size decays exponentially and the normalized
+    transport tends to one. At mu = D and period 2 pi, with a suitable weight, the ratio of the
+    first threshold to the threshold of linear instability tends to one as alpha / D tends to
+    infinity. Theorems 2 to 5, for mu = D and alpha > 0: flux bounds from weighted potential
+    vorticity (at period 2 pi) and from the kinetic energy, a bound of order (G / D)^(2/3) on
+    normalized transport that does not depend on alpha, and a bound of order G^(1/2) with an
+    explicit constant. Theorem 6: a bound linear in G for all mu, D > 0, alpha >= 0 and both kinds
+    of walls, and a second bound, at stress-free walls, under a smallness condition on |mu - D| G.
+    Theorem 7: for all mu, D, alpha > 0 a bound on the flux and one on normalized transport, which
+    grows as G^(2/3) if mu and D differ. Theorem 8: for mu = D and alpha > 0, a bound on an interval
+    of drives just above the first threshold of Theorem 1. Corollary 1: a bound for all drives up to
+    3.2 at one set of the other parameters. No result from the literature is assumed. The existence
+    of smooth solutions for general initial data is not claimed.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [physics.plasm-ph, physics.flu-dyn, math.AP]
+  msc2020: ["76X05", "35Q35", "76E06", "76F02", "90C22"]
+sources:
+- title: >-
+    Sublinear Bounds on Radial Transport Enhancement in a Modified Hasegawa–Wakatani Channel
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25111855
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25111855
+  relationship: formalizes
+  note: >-
+    Preprint. 10.5281/zenodo.25111855 is the concept DOI for all versions, and
+    10.5281/zenodo.25111856 is version 2.40 of December 11, 2026. The compared statements follow
+    Theorems 1 to 8, Corollary 1 and the table of five benchmarks of version 2.40.
+- title: "Bifurcation in electrostatic resistive drift wave turbulence"
+  authors: ["Ryusuke Numata", "Rowena Ball", "Robert L. Dewar"]
+  id: 10.1063/1.2796106
+  type: paper
+  location: https://doi.org/10.1063/1.2796106
+  relationship: background
+  note: "The modified Hasegawa-Wakatani model, in which the resistive coupling acts only on fluctuations."
+- title: "Plasma edge turbulence"
+  authors: ["Akira Hasegawa", "Masahiro Wakatani"]
+  id: 10.1103/PhysRevLett.50.682
+  type: paper
+  location: https://doi.org/10.1103/PhysRevLett.50.682
+  relationship: background
+  note: "The original two-field model."
+- title: >-
+    Ultimate state of two-dimensional Rayleigh–Bénard convection between free-slip fixed-temperature
+    boundaries
+  authors: ["Jared P. Whitehead", "Charles R. Doering"]
+  id: 10.1103/PhysRevLett.106.244501
+  type: paper
+  location: https://doi.org/10.1103/PhysRevLett.106.244501
+  relationship: background
+  note: >-
+    The wall estimate that Theorems 5 and 7 adapt to drift waves. The library proves the estimate it
+    needs.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: Transport
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Bounds on radial transport in a modified Hasegawa-Wakatani channel
+  abstract: >-
+    Lean 4 proofs of the eight theorems and the corollary of a paper on particle transport by drift
+    waves in a channel of width one, for the modified Hasegawa-Wakatani equations with fixed
+    densities at the walls. For every solution that is smooth on all times, they bound the upper
+    limit of the time-averaged radial transport relative to conduction. With stress-free walls and
+    the other parameters fixed and positive, the bound grows as the square root of the density drop
+    if viscosity and diffusivity are equal, and as its two-thirds power otherwise. Further theorems
+    give conditions under which the energy of a disturbance of any size decays exponentially and the
+    transport tends to conduction, a bound linear in the density drop that also covers no-slip
+    walls, a bound just above the first of these thresholds, and sharper bounds at five sets of
+    parameters. The five bounds use rational data that Lean checks. The proofs use Mathlib. No
+    result from the literature is assumed, and the existence of smooth solutions for general initial
+    data is not claimed.
+status:
+  scope: >-
+    The 52 compared theorems state Theorems 1 to 8 and Corollary 1 of the paper, the linear
+    threshold of Section 3, the five benchmark bounds and the growth rates of the abstract. The
+    library proves 488 further theorems, which are not compared. Among them are the lemma on uniform
+    bounds and finite-time balances, the lemma on energy decay, the finite blocks and tails behind
+    the certificates, the Poisson summation behind Theorem 5, the remarks after the theorems and
+    many single steps of the printed proofs. CLAIM_MAP.tsv and PROOF_STEPS.tsv list all 540. The
+    simulations of the paper and their comparison with the bounds are not part of the Lean proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    (1) A solution is a pair of fields that are smooth up to the boundary for all t >= 0 and satisfy
+    the equations inside the channel for t > 0. Every bound on transport takes a solution as a
+    hypothesis. The theorem conduction gives such a solution. (2) An upper limit is stated together
+    with the boundedness of the averages for large T. (3) Where the paper writes nu for mu = D, the
+    statements assume mu = D and write D. (4) The operator comparisons of Theorems 2 and 3 are
+    stated on finite sine sums, and radial_operator_iff proves for the envelope of Theorem 2 that
+    this is the operator inequality on complex L^2(0,1). (5) In Theorem 2 the factor f is any real
+    number between zero and one, and the constant B is defined as a maximum over four wavenumbers;
+    weight_maximum proves that it is the maximum over all positive integers. (6) The limits of large
+    and small alpha / D in Theorem 1 keep the diffusivities and the period fixed or, for
+    scalar_obstruction, are uniform in all parameters with mu = D and period 2 pi. (7) Theorem 8
+    takes the constants delta and K_0 of a spectral gap as given; onset_spectrum proves that they
+    exist. Its constants K_8 and Delta_0 are explicit functions of them, and the remainder of the
+    expansion has an explicit bound. (8) On the form domain of Theorem 8 the quadratic form is the
+    sum of two series in the sine coefficients. Both converge absolutely there, by onset_sine_domain
+    and onset_domain. (9) The proofs of Theorems 4 and 5 lift the density where the paper lifts
+    potential vorticity. AUDIT_NOTES.md describes this route.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: Transport.Paper
+  statements:
+  - source: "Section 2. Pure conduction, φ = n = 0 with n the density perturbation, is a solution for all parameters and both kinds of walls. Its normalized transport is one on every time window from 0 to T > 0."
+    lean: Transport.Paper.conduction
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 3, the neutral curve, for μ = D and α > 0. The linear threshold G_L is positive, and a mode with radial index one attains the infimum. At G = G_L some mode has a purely imaginary eigenvalue. A mode with an eigenvalue of positive real part exists if and only if G > G_L."
+    lean: Transport.Paper.linear_threshold
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(1), the split of the dissipation on one mode. For s > 0, real ν, α and complex n, φ, put q = -sφ - n and w = n - φ. Then νs|n|² + νs²|φ|² + α|w|² = νs/(1+s) |q|² + (α + νs²/(1+s)) |w|²."
+    lean: Transport.Paper.orthogonal
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(1), for μ = D = ν, α > 0 and every period. Let 0 < r < 1 and G < G_NL(R;r). For every smooth global solution with stress-free walls the energy decays exponentially, and the normalized transport tends to one."
+    lean: Transport.Paper.decay_nl
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(1), first consequence, at period 2π in the limit R → ∞. The weight r = (π²+3)/(2(π²+4)) lies in (0,1). The limits of the linear and of the nonlinear mode thresholds over √(αν) have the same unique minimizer, j = 1 and k = 2, and the same minimum (5+π²)^(3/2)/2."
+    lean: Transport.Paper.matching_lattice
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(1), first consequence, for μ = D = ν at period 2π. As R = α/ν → ∞ with ν fixed, G_L/√(αν) tends to (5+π²)^(3/2)/2. For the weight r = (π²+3)/(2(π²+4)) the ratio G_NL(R;r)/G_L(R) tends to one."
+    lean: Transport.Paper.matching_limit
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(1), second consequence. For μ = D = ν, α > 0, period 2π and R ≤ 50, the threshold G_NL(R;6/13) is larger than 32√(αν)."
+    lean: Transport.Paper.threshold_ray
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(1), second consequence. Let μ = D = ν, α > 0, R ≤ 50 and G = 32√(αν), at period 2π. For every smooth global solution with stress-free walls the energy decays exponentially, and the normalized transport tends to one."
+    lean: Transport.Paper.dome_ray_decay
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(2), for all μ, D > 0, α ≥ 0 and every period. Suppose that for some ε > 0 the inequality ε²G²k² + α²(1+ε)² < 4ε(Ds+α)(μs²+α) holds on every mode. For every smooth global solution with stress-free walls the energy decays exponentially, and the normalized transport tends to one."
+    lean: Transport.Paper.decay_weighted
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(2), at every period. If 0 < α ≤ √(Dμ) and G ≤ Dμ/α, the inequality of part (2) holds on every mode with ε = α²/(Dμ)."
+    lean: Transport.Paper.small_explicit
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1(2), the limit of this family of tests, for μ = D at period 2π. The constant scalarLimit, about 0.9595, lies in (0,1). For each ξ > 0 there is δ > 0 such that for 0 < R < δ and every ε > 0 the inequality of part (2) forces G ≤ (scalarLimit + ξ) G_L."
+    lean: Transport.Paper.scalar_obstruction
+    module: RegistryChallenge
+    status: proved
+    note: "The library proves that the constant lies between 0.95945 and 0.95955 (dome_decimals)."
+  - source: "Theorem 2, the constant B(α,ν), for α > 0 and ν = D. It is positive, it is the maximum of d_1(k) over all integers k ≥ 1, and it is at most 1/(4(1+π²)α)."
+    lean: Transport.Paper.weight_maximum
+    module: RegistryChallenge
+    status: proved
+    note: "In Lean, B is defined as the maximum over k = 1, 2, 3, 4."
+  - source: "Theorem 2, the envelope, for α > 0 and ν = D. For all integers j, k ≥ 1, d_j(k)/B(α,ν) ≤ D_j."
+    lean: Transport.Paper.weight_envelope
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2, the operator inequality. Let p be an admissible weight, which means bounded, positive almost everywhere and with integral 1 over [0,1], and f real, let P be multiplication by p and D the diagonal operator with the entries D_j on complex L²(0,1). Then f P - D ≥ 0 holds if and only if it holds on all finite sine sums."
+    lean: Transport.Paper.radial_operator_iff
+    module: RegistryChallenge
+    status: proved
+    note: "The operators P and D exist and are unique (radial_multiplier and radial_diagonal in the library)."
+  - source: "Theorem 2, for μ = D = ν, α > 0 and period 2π. Let p be an admissible weight (bounded, positive almost everywhere, with integral 1) and 0 < f < 1 with f M_p - diag(D_j) ≥ 0. For every smooth global solution with stress-free walls, limsup Γ_T ≤ f G³B/4 ≤ f G³/(16(1+π²)α) and limsup (Nu_T - 1) ≤ f G²B/(4ν)."
+    lean: Transport.Paper.weighted_pv
+    module: RegistryChallenge
+    status: proved
+    note: "The comparison is tested on finite sine sums (Weight.Dominates). For the envelope of Theorem 2, radial_operator_iff gives the operator inequality."
+  - source: "Theorem 2, the cosine weights. For every n the weight 1 - Σ_(r=1)^n 2/(4r²-1) cos(2rπx) is admissible, and its minimum on [0,1] is 1/(2n+1). This is 1/3 for n = 1 and 1/17 for n = 8."
+    lean: Transport.Paper.weight_minima
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2(1). The weight with one cosine satisfies f M_p - diag(D_j) ≥ 0 with f = 17/20."
+    lean: Transport.Paper.weight_one
+    module: RegistryChallenge
+    status: proved
+    note: "The comparison is tested on finite sine sums (Weight.Dominates). For the envelope of Theorem 2, radial_operator_iff gives the operator inequality."
+  - source: "Theorem 2(2). The weight with eight cosines satisfies f M_p - diag(D_j) ≥ 0 with f = 8283/10000."
+    lean: Transport.Paper.weight_eight
+    module: RegistryChallenge
+    status: proved
+    note: "The comparison is tested on finite sine sums (Weight.Dominates). For the envelope of Theorem 2, radial_operator_iff gives the operator inequality."
+  - source: "Theorem 2(1) and (2), for μ = D = ν, α > 0 and period 2π. For every smooth global solution with stress-free walls, both for f = 17/20 and for f = 8283/10000, limsup Γ_T ≤ f G³B/4 ≤ f G³/(16(1+π²)α) and limsup (Nu_T - 1) ≤ f G²B/(4ν)."
+    lean: Transport.Paper.weight_cosines
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3, the maximizer, for α > 0 and ν = D. The number t_* = 2c₀/(c₁ + √(c₁² + 12νc₀)) is positive, and it is the only maximizer of √t/m(t) on t ≥ 0."
+    lean: Transport.Paper.kinetic_maximum
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3, for μ = D = ν, α > 0 and every period. For every smooth global solution with stress-free walls, limsup Γ_T ≤ (αG²/8) √t_*/m(t_*) ≤ min(9αG²/(128√3 π³ν), G²/(16√(1+π²)))."
+    lean: Transport.Paper.kinetic_bound
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3, the weighted estimate, for μ = D = ν, α > 0 and every period. Let p be an admissible weight (bounded, positive almost everywhere, with integral 1), c_φ > 0 and γ ≥ 0 with γ M_p - diag(e_j(k)) ≥ 0 for every k = 2πm/Ly, m ≥ 1. For every smooth global solution with stress-free walls, limsup Γ_T ≤ γG²/4."
+    lean: Transport.Paper.kinetic_weight
+    module: RegistryChallenge
+    status: proved
+    note: "The comparison is tested on finite sine sums (Weight.Dominates)."
+  - source: "Theorem 3(1), for α > 0. Drop the viscous term in e_j(k) and put u = √(1+π²), c_φ = u/α. Let p be an admissible weight (bounded, positive almost everywhere, with integral 1) and γ ≥ 0. For each j ≥ 1, e_j(k) tends to 1/(4u) as k → ∞. If γ M_p - diag(e_j(k)) ≥ 0 for every k = 2πm/Ly, m ≥ 1, then γ p ≥ 1/(4u) almost everywhere, and γ > 1/(4u) unless p = 1 almost everywhere."
+    lean: Transport.Paper.kinetic_obstruction
+    module: RegistryChallenge
+    status: proved
+    note: "The comparison is tested on finite sine sums (Weight.Dominates). The viscous term is dropped in the comparison alone."
+  - source: "Theorem 3(2), for α > 0, ν = D and every real k > 0, with c_φ = π/(√3 α). Then e_1(k) ≤ e_1^* = 3√3 α/(32π³ν), and for j ≥ 2, e_j(k)/e_1^* ≤ 2/(3j²-1) < 10/(1+9j²) < D_j."
+    lean: Transport.Paper.kinetic_envelope
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3(2) and the remark after it, for μ = D = ν, α > 0 and every period. For every smooth global solution with stress-free walls, limsup Γ_T ≤ 153αG²/(2560√3 π³ν) and limsup Γ_T ≤ (8283/10000) · 9αG²/(128√3 π³ν)."
+    lean: Transport.Paper.kinetic_cosines
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4, for μ = D = ν, α > 0 and every period. For every smooth global solution with stress-free walls, limsup Nu_T ≤ max(1, 3/(4π^(4/3)) (G/ν)^(2/3))."
+    lean: Transport.Paper.wirtinger
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4, the constant. 3/(4π^(4/3)) lies between 0.1630025 and 0.1630035."
+    lean: Transport.Paper.wirtinger_decimal
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5, the wall-strain sum Σ_str(k) = Σ_(n≥1) k²(nπ)²/((nπ)²+k²)^(5/2). Σ_str(k) < 1/(3π) for every k > 0."
+    lean: Transport.Paper.strain_strict
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5, the wall-strain sum. The supremum of Σ_str(k) over k > 0 is 1/(3π)."
+    lean: Transport.Paper.strain_sup
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5, for μ = D = ν, α > 0 and every period. For every smooth global solution with stress-free walls, limsup Nu_T ≤ max(1, C_D (α/ν)^(1/8) (G/ν)^(1/2)) with C_D = (2/3)(30π)^(-1/4)."
+    lean: Transport.Paper.equal_transport
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5, the constant. C_D lies between 0.2139635 and 0.2139645, so it is less than 0.214."
+    lean: Transport.Paper.wall_decimal
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5, the coupled flux bound, for μ = D = ν, α > 0 and every period. For every smooth global solution with stress-free walls, limsup Γ_T ≤ C_cpl ν^(2/5) α^(1/15) G^(23/15) with C_cpl = ((2/3) 2^(1/8) (15π)^(-1/4))^(16/15)."
+    lean: Transport.Paper.coupled_flux
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5, the constant. C_cpl lies between 0.2547465 and 0.2547475, so it is less than 0.25475, and C_cpl = (2^(3/8) C_D)^(16/15)."
+    lean: Transport.Paper.coupled_decimal
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6(1), for all μ, D > 0, α ≥ 0, every period and both kinds of walls. For every smooth global solution, limsup Nu_T ≤ max(1, G/(2π²√(Dμ)))."
+    lean: Transport.Paper.global_cap
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6(2), the operator 𝒦 = ∂_y(1-Δ)⁻¹ on complex L² of the cell, at every period. Its symbol ik/(1+s) is at most C_K = 1/(2√(1+π²)) in absolute value, its norm is at most C_K, and it is skew-adjoint."
+    lean: Transport.Paper.skew_adjoint
+    module: RegistryChallenge
+    status: proved
+    note: "The statement is about every bounded operator K with this symbol. There is exactly one (skew_operator in the library)."
+  - source: "Theorem 6(2), for all μ, D, α > 0 and every period with η = C_K|μ-D|G/(2κ₀μ√(αD)) < 1. For every smooth global solution with stress-free walls, limsup Nu_T ≤ 1 + C_K²G²/(4αD(1-η)²)."
+    lean: Transport.Paper.perturbative
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 7, for all μ, D, α > 0 and every period, without a smallness condition. Put R = α/μ and d = |μ-D|/(κ₀μ). For every smooth global solution with stress-free walls, limsup Γ_T ≤ a + min(b^(4/3), b²/(2√a)) with a = C_D D^(1/2) R^(1/8) G^(3/2) and b = A (3π)^(-1/4) D^(1/4) R^(1/8) d^(1/2) G^(5/4), and limsup Nu_T ≤ 1 + C_D R^(1/8) (G/D)^(1/2) + min(C_≠ R^(1/6) d^(2/3) (G/D)^(2/3), A²/(2√(3πC_D)) R^(3/16) d (G/D)^(3/4))."
+    lean: Transport.Paper.general_transport
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 7, the constant. C_≠ lies between 0.2031455 and 0.2031465, so it is less than 0.20315."
+    lean: Transport.Paper.mismatch_decimal
+    module: RegistryChallenge
+    status: proved
+  - source: "The first growth rate of the abstract, for μ = D and α > 0. Let G → ∞ with the other parameters fixed. For all large G the bound of Theorem 5 is C G^(1/2) with the positive constant C = C_D (α/D)^(1/8) D^(-1/2)."
+    lean: Transport.Paper.equal_growth
+    module: RegistryChallenge
+    status: proved
+  - source: "The second growth rate of the abstract, for μ ≠ D and α > 0. Let G → ∞ with the other parameters fixed. The bound of Theorem 7 divided by G^(2/3) tends to the positive constant C = C_≠ R^(1/6) (d/D)^(2/3). For all large G its mismatch correction is C G^(2/3), and the whole bound is smaller than the bound of Theorem 6(1)."
+    lean: Transport.Paper.unequal_growth
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 5, benchmark B1: μ = D = 0.001, α = 100, G = √(512/5) and period 2π. For every smooth global solution with stress-free walls, limsup Nu_T ≤ 1.441141."
+    lean: Transport.Paper.benchmark_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 5, benchmark B2: μ = D = 0.001, α = 10, G = 3.2 and period 2π. For every smooth global solution with stress-free walls, limsup Nu_T ≤ 1.354599."
+    lean: Transport.Paper.benchmark_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 5, benchmark B3: μ = D = 0.001, α = 10, G = 10 and period 2π. For every smooth global solution with stress-free walls, limsup Nu_T ≤ 16.847573."
+    lean: Transport.Paper.benchmark_3
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 5, benchmark B4: μ = D = 0.001, α = 1, G = 2 and period 2π. For every smooth global solution with stress-free walls, limsup Nu_T ≤ 5.378240."
+    lean: Transport.Paper.benchmark_4
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 5, benchmark B5: μ = D = 0.001, α = 0.1, G = 2 and period 2π. For every smooth global solution with stress-free walls, limsup Nu_T ≤ 8.253536."
+    lean: Transport.Paper.benchmark_5
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 8, the spectral gap, for μ = D, α > 0 and 0 < r < 1. The threshold G_E(r) is positive. For each m ≥ 1 the mode thresholds increase strictly with the radial index, and their squares are at least 4(1-r)rD²s³. Constants δ and K₀ of a spectral gap exist."
+    lean: Transport.Paper.onset_spectrum
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 8, the constants, for μ = D, α > 0, 0 < r < 1 and constants δ, K₀ of a spectral gap. Then 0 < σ ≤ 1, κ > 0, K_8 > 0 and Δ_0 > 0."
+    lean: Transport.Paper.onset_constants
+    module: RegistryChallenge
+    status: proved
+    note: "Constants of a spectral gap exist for all parameters of the theorem (onset_spectrum). K_8 and Delta_0 are explicit functions of them."
+  - source: "Theorem 8, positivity on finite sine sums. Let μ = D, α > 0, 0 < r < 1, let δ, K₀ be constants of a spectral gap, and let 0 < h ≤ Δ_0 and G = G_E(r) + h. For the profile of the theorem, Q_k ≥ 0 for every k = 2πm/Ly, m ≥ 1, on all finite sine sums."
+    lean: Transport.Paper.onset_blocks
+    module: RegistryChallenge
+    status: proved
+    note: "Constants of a spectral gap exist for all parameters of the theorem (onset_spectrum). K_8 and Delta_0 are explicit functions of them."
+  - source: "Theorem 8, positivity on the form domain. Let μ = D, α > 0, 0 < r < 1, let δ, K₀ be constants of a spectral gap, and let 0 < h ≤ Δ_0 and G = G_E(r) + h. For the profile of the theorem and every k = 2πm/Ly, m ≥ 1, Q_k ≥ 0 for all θ ∈ H¹₀(0,1) and Φ ∈ H³(0,1) ∩ H¹₀(0,1) with Φ''(0) = Φ''(1) = 0."
+    lean: Transport.Paper.onset_sobolev
+    module: RegistryChallenge
+    status: proved
+    note: "Constants of a spectral gap exist for all parameters of the theorem (onset_spectrum). K_8 and Delta_0 are explicit functions of them. The quadratic form is the sum of two series in the sine coefficients of theta and Phi."
+  - source: "Theorem 8, the bound. Let μ = D, α > 0, 0 < r < 1, let δ, K₀ be constants of a spectral gap, and let 0 < h ≤ Δ_0 and G = G_E(r) + h. For every smooth global solution with stress-free walls, limsup Nu_T ≤ 1 + η²/(2Gh) with η = (1 - √(1-8K_8h))/(2K_8)."
+    lean: Transport.Paper.onset_transport
+    module: RegistryChallenge
+    status: proved
+    note: "Constants of a spectral gap exist for all parameters of the theorem (onset_spectrum). K_8 and Delta_0 are explicit functions of them."
+  - source: "Theorem 8, the expansion. Let μ = D, α > 0, 0 < r < 1, let δ, K₀ be constants of a spectral gap, 0 < h ≤ Δ_0 and G = G_E(r) + h. The bound 1 + η²/(2Gh) differs from 1 + 2h/G + 8K_8h²/G by at most (320K_8²/G_E(r)) h³."
+    lean: Transport.Paper.onset_expansion
+    module: RegistryChallenge
+    status: proved
+    note: "Constants of a spectral gap exist for all parameters of the theorem (onset_spectrum). K_8 and Delta_0 are explicit functions of them."
+  - source: "Corollary 1, for μ = D = 0.001, α = 10, period 2π and 0 < G ≤ 3.2. For every smooth global solution with stress-free walls: if G ≤ 2.85, the energy decays exponentially, the normalized transport tends to one, and limsup Nu_T ≤ 1. If G > 2.85, limsup Nu_T ≤ 1 + ((G-2.85)/0.35)(3.2/G)(U_1-1), where U_1 is the fraction B2.exactValue."
+    lean: Transport.Paper.interpolate_transport
+    module: RegistryChallenge
+    status: proved
